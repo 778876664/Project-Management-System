@@ -1,0 +1,66 @@
+<nz-layout class="app-layout">
+  <!-- 🔵 Sidebar -->
+  <nz-sider
+    class="menu-sidebar"
+    nzCollapsible
+    nzWidth="240px"
+    nzBreakpoint="md"
+    [(nzCollapsed)]="isCollapsed"
+    [nzTrigger]="null"
+  >
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <h2>PMS</h2>
+    </div>
+
+    <!-- Menu -->
+    <ul
+      nz-menu
+      nzTheme="dark"
+      nzMode="inline"
+      [nzInlineCollapsed]="isCollapsed"
+    >
+      <li nz-menu-item nzMatchRouter>
+        <a routerLink="/projects">
+          <span nz-icon nzType="appstore"></span>
+          <span>Projects</span>
+        </a>
+      </li>
+
+      <li nz-menu-item nzMatchRouter>
+        <a routerLink="/tasks">
+          <span nz-icon nzType="check-square"></span>
+          <span>Tasks</span>
+        </a>
+      </li>
+    </ul>
+  </nz-sider>
+
+  <!-- 🔷 Main Layout -->
+  <nz-layout>
+    <!-- Header -->
+    <nz-header>
+      <div class="header-container">
+        <span class="toggle" (click)="isCollapsed = !isCollapsed">
+          <nz-icon
+            [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+          ></nz-icon>
+        </span>
+
+        <h3>Project Management System</h3>
+
+        <div class="user">
+          <nz-avatar nzIcon="user"></nz-avatar>
+          <span>Admin</span>
+        </div>
+      </div>
+    </nz-header>
+
+    <!-- Content -->
+    <nz-content>
+      <div class="content-wrapper">
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>

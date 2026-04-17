@@ -1,0 +1,104 @@
+<div
+  style="
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  "
+>
+  <h2 style="margin: 0">Projects</h2>
+
+  <button nz-button nzType="primary" routerLink="/projects/create">
+    <span nz-icon nzType="plus"></span>
+    Create Project
+  </button>
+</div>
+
+<!-- 🔄 Loading -->
+<nz-spin [nzSpinning]="loading">
+  <!-- ❌ Error -->
+  <nz-alert
+    *ngIf="error"
+    nzType="error"
+    nzMessage="Error"
+    [nzDescription]="error"
+    nzShowIcon
+    style="margin-bottom: 16px"
+  ></nz-alert>
+
+  <!-- 📭 Empty -->
+  <nz-empty *ngIf="!loading && projects.length === 0"></nz-empty>
+
+  <!-- 📊 Table -->
+  <nz-table
+    *ngIf="projects.length > 0"
+    [nzData]="projects"
+    nzBordered
+    nzSize="middle"
+  >
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Tasks Count</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of projects">
+        <!-- ID -->
+        <td>{{ p.id }}</td>
+
+        <!-- ✅ NAME (هنا أضفنا nz-tag) -->
+        <td>
+          <nz-tag nzColor="blue">
+            {{ p.name }}
+          </nz-tag>
+        </td>
+
+        <!-- Description -->
+        <td>{{ p.description }}</td>
+
+        <!-- Tasks Count -->
+        <td>
+          <nz-badge [nzCount]="p.tasksCount"></nz-badge>
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <!-- Tasks -->
+          <button
+            nz-button
+            nzType="default"
+            [routerLink]="['/tasks']"
+            [queryParams]="{ projectId: p.id }"
+          >
+            <span nz-icon nzType="unordered-list"></span>
+            Tasks
+          </button>
+
+          <!-- Edit -->
+          <button
+            nz-button
+            nzType="primary"
+            [routerLink]="['/projects/edit', p.id]"
+          >
+            <span nz-icon nzType="edit"></span>
+          </button>
+
+          <!-- Delete -->
+          <button
+            nz-button
+            nzType="default"
+            nzDanger
+            (click)="deleteProject(p.id)"
+          >
+            <span nz-icon nzType="delete"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-spin>

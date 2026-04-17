@@ -1,0 +1,86 @@
+<div class="page-wrapper">
+  <nz-card
+    [nzLoading]="loading"
+    [nzTitle]="isEditMode ? 'Edit Task' : 'Create Task'"
+    class="soft-card"
+  >
+    <form nz-form [formGroup]="form" (ngSubmit)="submit()" nzLayout="vertical">
+      <!-- Title -->
+      <nz-form-item>
+        <nz-form-label nzRequired>Title</nz-form-label>
+        <nz-form-control nzErrorTip="Title is required">
+          <input nz-input formControlName="title" placeholder="Task title" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Description -->
+      <nz-form-item>
+        <nz-form-label>Description</nz-form-label>
+        <nz-form-control>
+          <textarea nz-input rows="3" formControlName="description"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Project -->
+      <nz-form-item>
+        <nz-form-label nzRequired>Project</nz-form-label>
+        <nz-form-control>
+          <nz-select formControlName="projectId" nzPlaceHolder="Select Project">
+            <nz-option
+              *ngFor="let p of projects"
+              [nzValue]="p.id"
+              [nzLabel]="p.name"
+            ></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Status + Priority -->
+      <div class="row">
+        <nz-form-item class="col">
+          <nz-form-label>Status</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="statusId">
+              <nz-option [nzValue]="1" nzLabel="To Do"></nz-option>
+              <nz-option [nzValue]="2" nzLabel="In Progress"></nz-option>
+              <nz-option [nzValue]="3" nzLabel="Done"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="col">
+          <nz-form-label>Priority</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="priorityId">
+              <nz-option [nzValue]="1" nzLabel="Low"></nz-option>
+              <nz-option [nzValue]="2" nzLabel="Medium"></nz-option>
+              <nz-option [nzValue]="3" nzLabel="High"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <!-- Due Date -->
+      <nz-form-item>
+        <nz-form-label>Due Date</nz-form-label>
+        <nz-form-control>
+          <input nz-input type="date" formControlName="dueDate" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Buttons -->
+      <div class="actions">
+        <button nz-button nzType="default" routerLink="/tasks">Cancel</button>
+
+        <button
+          nz-button
+          nzType="primary"
+          htmlType="submit"
+          [disabled]="form.invalid || loading"
+        >
+          {{ isEditMode ? "Update" : "Create" }}
+        </button>
+      </div>
+    </form>
+  </nz-card>
+</div>

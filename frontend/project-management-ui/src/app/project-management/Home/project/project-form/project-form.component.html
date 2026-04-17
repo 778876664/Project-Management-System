@@ -1,0 +1,93 @@
+<div class="page-wrapper">
+  <nz-card
+    class="soft-card"
+    [nzLoading]="loading"
+    [nzTitle]="isEditMode ? 'Edit Project' : 'Create Project'"
+  >
+    <form nz-form [formGroup]="form" (ngSubmit)="submit()" nzLayout="vertical">
+      <!-- Name -->
+      <nz-form-item>
+        <nz-form-label nzRequired>Name</nz-form-label>
+        <nz-form-control nzErrorTip="Name is required">
+          <input
+            nz-input
+            formControlName="name"
+            placeholder="Enter project name"
+            class="soft-input"
+          />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Description -->
+      <nz-form-item>
+        <nz-form-label>Description</nz-form-label>
+        <nz-form-control>
+          <textarea
+            nz-input
+            rows="3"
+            formControlName="description"
+            class="soft-input"
+          ></textarea>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Status -->
+      <nz-form-item>
+        <nz-form-label>Status</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            formControlName="statusId"
+            nzPlaceHolder="Select status"
+            class="soft-input"
+          >
+            <nz-option [nzValue]="1" nzLabel="Active"></nz-option>
+            <nz-option [nzValue]="2" nzLabel="Inactive"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Dates -->
+      <div class="row">
+        <nz-form-item class="col">
+          <nz-form-label>Start Date</nz-form-label>
+          <nz-form-control>
+            <input
+              nz-input
+              type="date"
+              formControlName="startDate"
+              class="soft-input"
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="col">
+          <nz-form-label>End Date</nz-form-label>
+          <nz-form-control>
+            <input
+              nz-input
+              type="date"
+              formControlName="endDate"
+              class="soft-input"
+            />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <!-- Buttons -->
+      <div class="actions">
+        <button nz-button nzType="default" routerLink="/projects">
+          Cancel
+        </button>
+
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="form.invalid || loading"
+          htmlType="submit"
+        >
+          {{ isEditMode ? "Update" : "Create" }}
+        </button>
+      </div>
+    </form>
+  </nz-card>
+</div>

@@ -1,0 +1,48 @@
+.page-wrapper {
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.soft-card {
+  max-width: 650px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: none;
+}
+
+/* inputs */
+.soft-input {
+  border-radius: 8px;
+}
+
+/* layout */
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.col {
+  flex: 1;
+}
+
+/* buttons */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* soft primary button override */
+.ant-btn-primary {
+  background: #4c8bf5 !important;
+  border-color: #4c8bf5 !important;
+  border-radius: 8px;
+}
+
+.ant-btn-primary:hover {
+  background: #3b78e7 !important;
+  border-color: #3b78e7 !important;
+}

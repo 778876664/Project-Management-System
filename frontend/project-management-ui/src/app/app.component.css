@@ -1,0 +1,90 @@
+.app-layout {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* ===================== */
+/* 🔵 SIDEBAR */
+/* ===================== */
+.menu-sidebar {
+  background: #1f2a38 !important;
+}
+
+/* Logo */
+.sidebar-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #182230;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-logo h2 {
+  color: #ffffff;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Menu */
+:host ::ng-deep .ant-menu-dark {
+  background: #1f2a38 !important;
+}
+
+:host ::ng-deep .ant-menu-dark .ant-menu-item {
+  color: #cbd5e1;
+}
+
+:host ::ng-deep .ant-menu-dark .ant-menu-item:hover {
+  background: #2d3a4b !important;
+  color: #ffffff;
+}
+
+:host ::ng-deep .ant-menu-dark .ant-menu-item-selected {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* ===================== */
+/* 🔷 HEADER */
+/* ===================== */
+nz-header {
+  background: #ffffff !important;
+  padding: 0 20px;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 18px;
+  color: #1f2a38;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===================== */
+/* 📦 CONTENT */
+/* ===================== */
+nz-content {
+  margin: 20px;
+}
+
+.content-wrapper {
+  background: #ffffff;
+  padding: 24px;
+  min-height: 80vh;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}

@@ -1,0 +1,103 @@
+<div class="page-wrapper">
+  <nz-card nzTitle="Tasks Management" class="soft-card">
+    <!-- Header Actions -->
+    <div class="header">
+      <button nz-button nzType="primary" routerLink="/tasks/create">
+        + Create Task
+      </button>
+
+      <!-- Filter -->
+      <nz-select
+        [(ngModel)]="selectedProjectId"
+        (ngModelChange)="filterByProject()"
+        nzPlaceHolder="Filter by Project"
+        style="width: 250px"
+      >
+        <nz-option [nzValue]="null" nzLabel="All Projects"></nz-option>
+
+        <nz-option
+          *ngFor="let p of projects"
+          [nzValue]="p.id"
+          [nzLabel]="p.name"
+        ></nz-option>
+      </nz-select>
+    </div>
+
+    <!-- Loading -->
+    <nz-spin [nzSpinning]="loading">
+      <!-- Error -->
+      <nz-alert
+        *ngIf="error"
+        nzType="error"
+        [nzDescription]="error"
+        nzShowIcon
+      ></nz-alert>
+
+      <!-- Empty -->
+      <nz-empty
+        *ngIf="!loading && tasks.length === 0"
+        nzDescription="No tasks found"
+      ></nz-empty>
+
+      <!-- Table -->
+      <nz-table *ngIf="tasks.length > 0" [nzData]="tasks" nzBordered>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Project</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let t of tasks">
+            <td>{{ t.id }}</td>
+
+            <td>
+              <strong>{{ t.title }}</strong>
+            </td>
+
+            <td>{{ t.projectName }}</td>
+
+            <!-- Status -->
+            <td>
+              <nz-tag [nzColor]="getStatusColor(t.status)">
+                {{ t.status }}
+              </nz-tag>
+            </td>
+
+            <!-- Priority -->
+            <td>
+              <nz-tag [nzColor]="getPriorityColor(t.priority)">
+                {{ t.priority }}
+              </nz-tag>
+            </td>
+
+            <!-- Actions -->
+            <td>
+              <button
+                nz-button
+                nzType="link"
+                [routerLink]="['/tasks/edit', t.id]"
+              >
+                Edit
+              </button>
+
+              <button
+                nz-button
+                nzType="link"
+                nzDanger
+                (click)="deleteTask(t.id)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-spin>
+  </nz-card>
+</div>
