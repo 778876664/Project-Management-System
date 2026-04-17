@@ -18,10 +18,6 @@ out/
 # Visual Studio folders
 .vs/
 
-# ASP.NET Core
-appsettings.Development.json
-appsettings.*.Development.json
-
 # Logs
 *.log
 
@@ -41,12 +37,14 @@ yarn-error.log*
 .env.*.local
 
 # ================================
-# 🟣 Database files (if any)
+# 🟣 Database (IMPORTANT FIX)
 # ================================
 *.mdf
 *.ldf
 *.bak
-*.sql
+
+# ❌ DON'T ignore SQL scripts (we need them in GitHub)
+# *.sql  ← تم إزالته intentionally
 
 # ================================
 # 🔴 OS files
@@ -61,6 +59,6 @@ Thumbs.db
 .idea/
 
 # ================================
-# 🔐 Secrets (IMPORTANT)
+# 🔐 Secrets
 # ================================
 secrets.json
